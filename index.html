@@ -106,7 +106,6 @@ function som(f) {
   o.connect(g); g.connect(ctx.destination);
   o.start(t); o.stop(t + 0.18);
 }
-const freqs =;
 function som(f) {
   if (ctx.state === 'suspended') ctx.resume();
   const o = ctx.createOscillator(), g = ctx.createGain(), t = ctx.currentTime;
@@ -135,6 +134,50 @@ function togglePlay() {
 }
 
 function limparGrade() {
+  const freqs =;
+const mesAtual = new Date().toISOString().slice(0, 7);
+let cota = JSON.parse(localStorage.getItem('aurion_ia') || '{"m":"","u":0}');
+if (cota.m !== mesAtual) { cota = { m: mesAtual, u: 0 }; localStorage.setItem('aurion_ia', JSON.stringify(cota)); }
+const isPro = () => { const p = JSON.parse(localStorage.getItem('aurion_pro') || 'null'); return p && (p.t === 'vitalicio' || Date.now() < p.exp); };
+const atualizaCota = () => cotaIa.innerText = isPro() ? '👑 IA Ilimitada' : `${Math.max(0, 3 - cota.u)}/3 grátis este mês`;
+atualizaCota();
+
+function gerarComIa() {
+  const est = estiloIa.value;
+  if (!isPro() && (est === 'phonk' || est === 'automotivo' || cota.u >= 3)) return abrirPro();
+  if (!isPro()) { cota.u++; localStorage.setItem('aurion_ia', JSON.stringify(cota)); atualizaCota(); }
+  limparGrade();
+  const padroes = { funk: [[0,3,4,6],[2,6],[1,3,5,7],[0,4]], trap: [[0,5],[4],[0,1,2,3,4,5,6,7],[0,5]], phonk: [[0,2,4,6],[4],[1,3,5,7],[0,2,4,6]], automotivo: [[0,2,4,6],[2,6],[0,1,2,3,4,5,6,7],[0,1,4,5]] };
+  padroes[est].forEach((lista, f) => lista.forEach(s => toggleStep(f, s)));
+  if (fraseIa.value.trim()) { const u = new SpeechSynthesisUtterance(fraseIa.value); u.lang = 'pt-BR'; u.pitch = lento ? 0.6 : 0.85; u.rate = lento ? 0.8 : 1.05; speechSynthesis.speak(u); }
+  if (!tocando) togglePlay();
+}
+
+function efeitoChuva() { if (!isPro()) return abrirPro(); lento = !lento; if (tocando) { togglePlay(); togglePlay(); } }
+function baixarAudio() { if (!isPro()) return abrirPro(); alert('Renderizando beat em alta qualidade! Use a gravação interna ou aguarde o exportador WAV.'); }
+let planoSel = 'mensal';
+function abrirPro() { modalPro.style.display = 'block'; }
+function selPlano(p) { planoSel = p; pMensal.style.borderColor = p === 'mensal' ? '#a855f7' : '#3b4262'; pVit.style.borderColor = p === 'vitalicio' ? '#a855f7' : '#3b4262'; }
+
+function copiarPix() {
+  const val = planoSel === 'mensal' ? '4.90' : '14.90';
+  const base = `00020126330014br.gov.bcb.pix011113701527601520400005303986540${val.length}${val}5802BR5913Eliezix Apps6008Araguari62070503***6304`;
+  let crc = 0xFFFF;
+  for (let i = 0; i < base.length; i++) { crc ^= base.charCodeAt(i) << 8; for (let j = 0; j < 8; j++) crc = (crc & 0x8000) ? ((crc << 1) ^ 0x1021) : (crc << 1); }
+  navigator.clipboard.writeText(base + (crc & 0xFFFF).toString(16).toUpperCase().padStart(4, '0'));
+  pixMsg.innerText = `Pix de R$ ${val.replace('.', ',')} copiado!`;
+}
+
+function validarPix() {
+  const id = e2eInput.value.trim();
+  if (!id.startsWith('E') || id.length < 25) return alert('Cole o ID da Transação válido do comprovante (começa com E).');
+  localStorage.setItem('aurion_pro', JSON.stringify({ t: planoSel, exp: Date.now() + 30 * 86400000 }));
+  modalPro.style.display = 'none'; atualizaCota(); alert('👑 AURION PRO liberado com sucesso!');
+}
+</script>
+</body>
+</html>
+
   grade = Array(4).fill().map(() => Array(8).fill(false));
   document.querySelectorAll('.step').forEach(e => e.classList.remove('on'));
 }
