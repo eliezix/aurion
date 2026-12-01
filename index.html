@@ -3,96 +3,23 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AURION — FL Studio & Vocal AI</title>
+  <title>AURION DAW — Estúdio Funk & Mandelão</title>
   <link rel="manifest" href="manifest.json">
-  <meta name="theme-color" content="#1e2229">
   <style>
     *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,sans-serif}
-    body{background:#1e2229;color:#e2e8f0;padding:10px 10px 165px;max-width:540px;margin:auto}
-    .top{display:flex;justify-content:space-between;align-items:center;background:#282c34;padding:8px 10px;border-radius:8px;border:1px solid #3b404c;margin-bottom:8px}
-    .logo{font-weight:900;color:#ff9900;letter-spacing:1px;font-size:1.1rem}
-    .btn-pro{background:linear-gradient(90deg,#ff6b00,#ec4899);color:#fff;border:none;padding:6px 10px;border-radius:6px;font-weight:800;font-size:.78rem}
-    .rack{background:#282c34;border:1px solid #3b404c;border-radius:8px;padding:8px;overflow-x:auto}
-    .led-bar{display:grid;grid-template-columns:72px repeat(16,18px);gap:3px;margin-bottom:6px}
-    .led{height:6px;background:#181a1f;border-radius:2px}.led.now{background:#ff9900;box-shadow:0 0 6px #ff9900}
-    .ch{display:grid;grid-template-columns:72px repeat(16,18px);gap:3px;margin-bottom:6px;align-items:center}
-    .ch-btn{background:#353b45;border-left:4px solid #10b981;color:#fff;font-size:.7rem;font-weight:700;padding:7px 4px;border-radius:4px}
-    .st{height:30px;background:#444b57;border-radius:3px;border:1px solid #2b303a}
-    .st:nth-child(4n+2),.st:nth-child(4n+3),.st:nth-child(4n+4),.st:nth-child(4n+5){background:#5c3d46}
-    .st.on{background:#ff9900!important;border-color:#ffd699;box-shadow:inset 0 0 6px #fff8}
-    .btn{background:#353b45;color:#fff;border:1px solid #4b5262;padding:7px 9px;border-radius:6px;font-weight:700;font-size:.75rem}
-    .footer{position:fixed;bottom:0;left:0;right:0;background:#21252b;border-top:2px solid #ff9900;padding:10px;max-width:540px;margin:auto;z-index:50}
-    input,select{background:#181a1f;border:1px solid #3b404c;color:#fff;padding:7px;border-radius:6px;font-size:.82rem}
+    body{background:#121417;color:#e2e8f0;padding:8px 8px 155px;max-width:540px;margin:auto}
+    .bar{display:flex;align-items:center;justify-content:space-between;background:#1c1f24;border:1px solid #2e333b;padding:7px 9px;border-radius:6px;margin-bottom:7px;gap:5px}
+    .logo{font-weight:900;color:#ff8800;font-size:1rem;letter-spacing:.5px}
+    .btn{background:#282c34;color:#e2e8f0;border:1px solid #3c424d;padding:6px 8px;border-radius:5px;font-weight:700;font-size:.72rem}
+    .btn.act{background:#ff8800;color:#121417;border-color:#ffb84d}
+    .rack{background:#1c1f24;border:1px solid #2e333b;border-radius:6px;padding:7px;overflow-x:auto}
+    .ch{display:grid;grid-template-columns:88px repeat(16,17px);gap:2px;margin-bottom:5px;align-items:center}
+    .ch-info{display:flex;align-items:center;gap:4px;background:#262a30;padding:5px;border-radius:4px;font-size:.68rem;font-weight:700}
+    .st{height:28px;background:#323741;border-radius:2px;border:1px solid #22252b}
+    .st:nth-child(4n+2),.st:nth-child(4n+3),.st:nth-child(4n+4),.st:nth-child(4n+5){background:#473238}
+    .st.on{background:#ff8800!important;box-shadow:0 0 6px #ff8800aa}
+    .footer{position:fixed;bottom:0;left:0;right:0;background:#181a1f;border-top:2px solid #ff8800;padding:9px;max-width:540px;margin:auto;z-index:50}
+    input,select{background:#121417;border:1px solid #3c424d;color:#fff;padding:6px;border-radius:5px;font-size:.78rem}
   </style>
 </head>
 <body>
-  <div class="top"><div class="logo">⚡ AURION FL</div><button class="btn-pro" onclick="modalPro.style.display='block'">👑 SEJA PRO</button></div>
-  <div class="top" style="flex-wrap:wrap;gap:6px">
-    <button class="btn" style="background:#10b981;color:#052e16;border:none" id="btnP" onclick="play()">▶ Play</button>
-    <button class="btn" onclick="limpar()">Limpar</button>
-    <span style="font-size:.75rem">BPM <b id="bpmV">130</b></span>
-    <input type="range" id="bpm" min="85" max="165" value="130" style="width:65px" oninput="bpmV.innerText=this.value">
-    <button class="btn" onclick="chuva()">🌧️ Slow</button>
-    <button class="btn" id="btnExp" style="background:#0284c7;border:none" onclick="exportar()">⬇ Baixar (3/3)</button>
-  </div>
-  <div class="rack"><div class="led-bar" id="leds"><div></div></div><div id="grid"></div></div>
-  <div id="letraBox" style="font-size:.75rem;color:#94a3b8;margin-top:8px;background:#282c34;padding:8px;border-radius:6px;display:none"></div>
-  <div class="footer">
-    <div style="display:flex;justify-content:space-between;font-size:.75rem;margin-bottom:5px">
-      <b>🎤 Compositor & Vocal Realista</b><span id="cotaIa" style="color:#ff9900">3/3 grátis/mês</span>
-    </div>
-    <div style="display:flex;gap:4px;margin-bottom:5px">
-      <select id="estIa" style="width:34%"><option value="funk">Funk</option><option value="trap">Trap</option><option value="phonk">👑 Phonk</option><option value="auto">👑 Automotivo</option></select>
-      <select id="vozTipo" style="width:32%"><option value="auto">Voz: Auto</option><option value="fem">Feminina</option><option value="masc">Masculina</option></select>
-      <input type="text" id="txtIa" style="width:34%" placeholder="Frase base...">
-    </div>
-    <button class="btn" style="width:100%;background:#ff6b00;border:none" onclick="gerarIa()">✨ Criar Música & Vocal Completo</button>
-  </div>
-  <div id="modalPro" style="display:none;position:fixed;inset:0;background:#000d;padding:16px;z-index:99">
-    <div style="background:#282c34;border:1px solid #ff9900;border-radius:10px;padding:14px;max-width:400px;margin:30px auto">
-      <div style="display:flex;justify-content:space-between"><b style="color:#ff9900">👑 AURION PRO</b><button class="btn" onclick="modalPro.style.display='none'">✕</button></div>
-      <div style="display:flex;gap:8px;margin:10px 0">
-        <button class="btn" id="pM" style="flex:1;border-color:#ff9900" onclick="selP('mensal')">Mensal (30d)<br><b>R$ 4,90</b></button>
-        <button class="btn" id="pV" style="flex:1" onclick="selP('vitalicio')">Vitalício<br><b>R$ 14,90</b></button>
-      </div>
-      <button class="btn" style="width:100%;background:#ff6b00;border:none" onclick="copiarPix()">📋 COPIAR PIX COPIA E COLA</button>
-      <p id="pixMsg" style="font-size:.75rem;color:#34d399;margin-top:4px;text-align:center"></p>
-      <input type="text" id="e2e" style="width:100%;margin-top:8px" placeholder="ID da Transação (começa com E...)">
-      <button class="btn" style="width:100%;margin-top:8px;background:#10b981;color:#052e16" onclick="validarPix()">✅ VALIDAR E LIBERAR</button>
-    </div>
-  </div>
-<script>
-const ctx=new(window.AudioContext||window.webkitAudioContext)(),nomes=new Array('Kick 808','Snare','Hi-Hat','Bass'),freqs=new Array(150,260,850,65);
-const dest=ctx.createMediaStreamDestination();let grade=Array.from({length:4},()=>Array(16).fill(false)),on=false,step=0,tmr,slow=false,plano='mensal',vozes=new Array();
-speechSynthesis.onvoiceschanged=()=>vozes=speechSynthesis.getVoices().filter(v=>v.lang.includes('pt'));
-for(let s=0;s<16;s++)leds.innerHTML+=`<div class="led" id="l_${s}"></div>`;
-nomes.forEach((n,f)=>{let h=`<div class="ch"><div class="ch-btn" onclick="som(${f})">${n}</div>`;for(let s=0;s<16;s++)h+=`<div class="st" id="s_${f}_${s}" onclick="tog(${f},${s})"></div>`;grid.innerHTML+=h+'</div>';});
-function tog(f,s){grade[f][s]=!grade[f][s];document.getElementById(`s_${f}_${s}`).classList.toggle('on',grade[f][s]);if(grade[f][s]&&!on)som(f);}
-function som(f){if(ctx.state==='suspended')ctx.resume();const o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime;o.type=f===3?'sawtooth':(f===2?'square':'sine');o.frequency.setValueAtTime(freqs[f]*(slow?.78:1),t);o.frequency.exponentialRampToValueAtTime(f===0?38:85,t+.14);g.gain.setValueAtTime(.4,t);g.gain.exponentialRampToValueAtTime(.01,t+.16);o.connect(g);g.connect(ctx.destination);g.connect(dest);o.start(t);o.stop(t+.16);}
-function play(){on=!on;btnP.innerText=on?'⏹ Stop':'▶ Play';if(!on)return clearInterval(tmr);tmr=setInterval(()=>{document.querySelectorAll('.led').forEach(e=>e.classList.remove('now'));document.getElementById(`l_${step}`).classList.add('now');for(let f=0;f<4;f++)if(grade[f][step])som(f);step=(step+1)%16;},(60000/bpm.value/4)*(slow?1.25:1));}
-function limpar(){grade=Array.from({length:4},()=>Array(16).fill(false));document.querySelectorAll('.st').forEach(e=>e.classList.remove('on'));}
-const mes=new Date().toISOString().slice(0,7);let cota=JSON.parse(localStorage.getItem('au_ia')||'{"m":"","u":0}');if(cota.m!==mes){cota={m:mes,u:0};localStorage.setItem('au_ia',JSON.stringify(cota));}
-let expUsos=Number(localStorage.getItem('au_exp')||0);
-const isPro=()=>{const p=JSON.parse(localStorage.getItem('au_pro')||'null');return p&&(p.t==='vitalicio'||Date.now()<p.exp);};
-const upCota=()=>{cotaIa.innerText=isPro()?'👑 IA Ilimitada':`${Math.max(0,3-cota.u)}/3 grátis/mês`;btnExp.innerText=isPro()?'⬇ Baixar Beat':`⬇ Baixar (${Math.max(0,3-expUsos)}/3)`;};upCota();
-function exportar(){if(!isPro()&&expUsos>=3)return modalPro.style.display='block';if(!isPro()){expUsos++;localStorage.setItem('au_exp',expUsos);upCota();}if(!on)play();const rec=new MediaRecorder(dest.stream),chunks=new Array();rec.ondataavailable=e=>chunks.push(e.data);rec.onstop=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(chunks,{type:'audio/webm'}));a.download='aurion-beat.webm';a.click();};rec.start();btnExp.innerText='🔴 Gravando...';setTimeout(()=>{rec.stop();upCota();},4000);}
-function gerarIa(){const e=estIa.value;if(!isPro()&&(e==='phonk'||e==='auto'||cota.u>=3))return modalPro.style.display='block';if(!isPro()){cota.u++;localStorage.setItem('au_ia',JSON.stringify(cota));upCota();}limpar();const p={funk:new Array(new Array(0,6,8,14),new Array(4,12),new Array(2,6,10,14),new Array(0,3,8,11)),trap:new Array(new Array(0,7,10),new Array(4,12),new Array(0,2,4,6,8,10,12,14),new Array(0,10)),phonk:new Array(new Array(0,3,6,8,11,14),new Array(4,12),new Array(2,4,6,10,12,14),new Array(0,2,4,8,10,12)),auto:new Array(new Array(0,4,8,12),new Array(4,12),new Array(2,6,10,14),new Array(0,3,6,8,11,14))};p[e].forEach((l,f)=>l.forEach(s=>tog(f,s)));const base=txtIa.value.trim()||'Na batida da madrugada';const versos=new Array(base,'O grave bate forte e ninguém fica parado','Sente a energia dominando a pista inteira',`${base}, no ritmo que acelera`);letraBox.style.display='block';letraBox.innerHTML='<b>🎵 Letra Gerada:</b><br>'+versos.join('<br>');speechSynthesis.cancel();versos.forEach((v,i)=>{const u=new SpeechSynthesisUtterance(v);u.lang='pt-BR';const fem=vozTipo.value==='fem'||(vozTipo.value==='auto'&&i%2===1);if(vozes.length)u.voice=vozes[fem?0:vozes.length-1];u.pitch=fem?1.12:0.92;u.rate=slow?0.88:1.02;speechSynthesis.speak(u);});if(!on)play();}
-function chuva(){if(!isPro())return modalPro.style.display='block';slow=!slow;if(on){play();play();}}
-function selP(p){plano=p;pM.style.borderColor=p==='mensal'?'#ff9900':'#4b5262';pV.style.borderColor=p==='vitalicio'?'#ff9900':'#4b5262';}
-function copiarPix(){
-  const v=plano==='mensal'?'4.90':'14.90';
-  const b=`00020126330014br.gov.bcb.pix011113701527601520400005303986540${v.length}${v}5802BR5913Eliezix Apps6008Araguari62070503***6304`;
-  let c=0xFFFF;
-  for(let i=0;i<b.length;i++){c^=b.charCodeAt(i)<<8;for(let j=0;j<8;j++)c=(c&0x8000)?((c<<1)^0x1021):(c<<1);}
-  navigator.clipboard.writeText(b+(c&0xFFFF).toString(16).toUpperCase().padStart(4,'0'));
-  pixMsg.innerText=`Pix de R$ ${v.replace('.',',')} copiado!`;
-}
-function validarPix(){
-  const id=e2e.value.trim();
-  if(!id.startsWith('E')||id.length<25)return alert('Cole um ID válido (começa com E).');
-  localStorage.setItem('au_pro',JSON.stringify({t:plano,exp:Date.now()+30*86400000}));
-  modalPro.style.display='none';upCota();alert('👑 AURION PRO liberado!');
-}
-</script>
-</body>
-</html>
