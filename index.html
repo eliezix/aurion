@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AURION — Estúdio de Beats & Vocal IA 2026</title>
+  <meta name="description" content="Crie beats de Funk, Phonk e Trap com grade estilo FL Studio e gerador de vocal por IA grátis no celular.">
+  <meta name="theme-color" content="#0f111a">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, sans-serif; }
+    body { background: #0f111a; color: #f8fafc; padding: 14px; max-width: 520px; margin: auto; }
+    header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .logo { font-size: 1.3rem; font-weight: 800; color: #a855f7; letter-spacing: 1px; }
+    .btn-pro { background: linear-gradient(90deg, #9333ea, #ec4899); color: #fff; border: none; padding: 8px 12px; border-radius: 8px; font-weight: 700; font-size: 0.85rem; }
+    .card { background: #181b28; border: 1px solid #2d324a; border-radius: 12px; padding: 12px; margin-bottom: 12px; }
+    .row { display: flex; gap: 6px; margin-bottom: 8px; align-items: center; }
+    .label { width: 62px; font-size: 0.78rem; font-weight: 700; color: #cbd5e1; }
+    .steps { display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px; flex: 1; }
+    .step { height: 32px; background: #262b40; border-radius: 5px; border: 1px solid #363d59; }
+    .step.on { background: #a855f7; border-color: #d8b4fe; box-shadow: 0 0 8px #a855f788; }
+    .step.now { outline: 2px solid #22d3ee; }
+    .btn { background: #262b40; color: #fff; border: 1px solid #3b4262; padding: 9px 12px; border-radius: 8px; font-weight: 600; font-size: 0.85rem; }
+    .btn-play { background: #10b981; border: none; color: #052e16; font-weight: 800; }
+    .btn-ia { background: #7e22ce; border: none; width: 100%; margin-top: 8px; font-weight: 700; }
+    input, select { width: 100%; background: #0f111a; border: 1px solid #363d59; color: #fff; padding: 9px; border-radius: 8px; margin-top: 6px; font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">⚡ AURION</div>
+    <button class="btn-pro" onclick="abrirPro()">👑 SEJA PRO</button>
+  </header>
+
+  <div class="card">
+    <div style="display:flex; gap:8px; align-items:center; margin-bottom:10px;">
+      <button class="btn btn-play" id="btnPlay" onclick="togglePlay()">▶ Tocar</button>
+      <button class="btn" onclick="limparGrade()">Limpar</button>
+      <span style="font-size:0.8rem; margin-left:auto;">BPM: <b id="bpmVal">130</b></span>
+      <input type="range" id="bpm" min="80" max="170" value="130" style="width:85px; margin:0;" oninput="bpmVal.innerText=this.value">
+    </div>
+    <div style="display:flex; gap:6px; margin-bottom:10px;">
+      <button class="btn" style="flex:1; font-size:0.78rem;" onclick="efeitoChuva()">🌧️ Chuva Lenta (PRO)</button>
+      <button class="btn" style="flex:1; font-size:0.78rem;" onclick="baixarAudio()">⬇ Baixar Beat (PRO)</button>
+    </div>
+    <div id="grid"></div>
+  </div>
+
+  <div class="card">
+    <div style="display:flex; justify-content:space-between; font-size:0.85rem;">
+      <b>🤖 Gerador Beat + Vocal IA</b>
+      <span id="cotaIa" style="color:#c084fc;">3/3 grátis este mês</span>
+    </div>
+    <select id="estiloIa">
+      <option value="funk">Funk Clássico (Grátis)</option>
+      <option value="trap">Trap Base (Grátis)</option>
+      <option value="phonk">👑 Phonk Viral (PRO)</option>
+      <option value="automotivo">👑 Funk Automotivo (PRO)</option>
+    </select>
+    <input type="text" id="fraseIa" placeholder="Digite a frase do vocal (Ex: No baile da madrugada)">
+    <button class="btn btn-ia" onclick="gerarComIa()">✨ Criar Beat e Vocal com IA</button>
+  </div>
+  <div id="modalPro" style="display:none; position:fixed; inset:0; background:#000c; padding:16px; z-index:99; overflow:auto;">
+    <div class="card" style="max-width:440px; margin:20px auto; border-color:#a855f7;">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h3 style="color:#d8b4fe;">👑 Desbloquear AURION PRO</h3>
+        <button class="btn" onclick="modalPro.style.display='none'">✕</button>
+      </div>
+      <p style="font-size:0.82rem; color:#cbd5e1; margin:8px 0;">IA ilimitada, Phonk/Automotivo, Chuva Lenta e download do beat.</p>
+      <div style="display:flex; gap:8px; margin:10px 0;">
+        <button class="btn" id="pMensal" style="flex:1; border-color:#a855f7;" onclick="selPlano('mensal')">📅 Mensal (30d)<br><b>R$ 4,90</b></button>
+        <button class="btn" id="pVit" style="flex:1;" onclick="selPlano('vitalicio')">♾ Vitalício<br><b>R$ 14,90</b></button>
+      </div>
+      <button class="btn btn-ia" onclick="copiarPix()">📋 COPIAR PIX COPIA E COLA</button>
+      <p id="pixMsg" style="font-size:0.75rem; color:#34d399; margin-top:4px; text-align:center;"></p>
+      <input type="text" id="e2eInput" placeholder="Cole o ID da Transação (começa com E...)">
+      <button class="btn btn-play" style="width:100%; margin-top:8px;" onclick="validarPix()">✅ VALIDAR E LIBERAR PRO</button>
+    </div>
+  </div>
+<script>
+const ctx = new (window.AudioContext || window.webkitAudioContext)();
+const faixas = ['Bumbo', 'Caixa', 'Chimbal', 'Grave'];
+let grade = Array(4).fill().map(() => Array(8).fill(false));
+let tocando = false, passo = 0, timer, lento = false;
+
+const gridEl = document.getElementById('grid');
+faixas.forEach((nome, f) => {
+  let html = `<div class="row"><div class="label">${nome}</div><div class="steps">`;
+  for (let s = 0; s < 8; s++) html += `<div class="step" id="st_${f}_${s}" onclick="toggleStep(${f},${s})"></div>`;
+  gridEl.innerHTML += html + `</div></div>`;
+});
+
+function toggleStep(f, s) {
+  grade[f][s] = !grade[f][s];
+  document.getElementById(`st_${f}_${s}`).classList.toggle('on', grade[f][s]);
+}
+
+function som(f) {
+  if (ctx.state === 'suspended') ctx.resume();
+  const o = ctx.createOscillator(), g = ctx.createGain(), t = ctx.currentTime;
+  const freq = [120, 220, 800, 65][f];
+  o.type = f === 3 ? 'sawtooth' : (f === 2 ? 'square' : 'sine');
+  o.frequency.setValueAtTime(freq, t);
+  o.frequency.exponentialRampToValueAtTime(f === 0 ? 40 : 90, t + 0.15);
+  g.gain.setValueAtTime(0.4, t);
+  g.gain.exponentialRampToValueAtTime(0.01, t + 0.18);
+  o.connect(g); g.connect(ctx.destination);
+  o.start(t); o.stop(t + 0.18);
+}
+const freqs =;
+function som(f) {
+  if (ctx.state === 'suspended') ctx.resume();
+  const o = ctx.createOscillator(), g = ctx.createGain(), t = ctx.currentTime;
+  o.type = f === 3 ? 'sawtooth' : (f === 2 ? 'square' : 'sine');
+  o.frequency.setValueAtTime(freqs[f] * (lento ? 0.78 : 1), t);
+  o.frequency.exponentialRampToValueAtTime(f === 0 ? 38 : 80, t + 0.16);
+  g.gain.setValueAtTime(0.45, t);
+  g.gain.exponentialRampToValueAtTime(0.01, t + 0.18);
+  o.connect(g); g.connect(ctx.destination);
+  o.start(t); o.stop(t + 0.18);
+}
+
+function togglePlay() {
+  tocando = !tocando;
+  btnPlay.innerText = tocando ? '⏹ Parar' : '▶ Tocar';
+  if (!tocando) return clearInterval(timer);
+  const ms = (60000 / bpm.value / 2) * (lento ? 1.25 : 1);
+  timer = setInterval(() => {
+    document.querySelectorAll('.step').forEach(e => e.classList.remove('now'));
+    for (let f = 0; f < 4; f++) {
+      document.getElementById(`st_${f}_${passo}`).classList.add('now');
+      if (grade[f][passo]) som(f);
+    }
+    passo = (passo + 1) % 8;
+  }, ms);
+}
+
+function limparGrade() {
+  grade = Array(4).fill().map(() => Array(8).fill(false));
+  document.querySelectorAll('.step').forEach(e => e.classList.remove('on'));
+}
