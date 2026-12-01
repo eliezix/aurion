@@ -3,88 +3,81 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AURION — Estúdio FL & Vocal IA</title>
+  <title>AURION — FL Studio & Vocal AI</title>
   <link rel="manifest" href="manifest.json">
-  <meta name="theme-color" content="#0f111a">
+  <meta name="theme-color" content="#1e2229">
   <style>
     *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,sans-serif}
-    body{background:#0f111a;color:#f8fafc;padding:12px 12px 155px;max-width:520px;margin:auto}
-    header{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
-    .logo{font-size:1.3rem;font-weight:900;color:#a855f7;letter-spacing:1px}
-    .btn-pro{background:linear-gradient(90deg,#9333ea,#ec4899);color:#fff;border:none;padding:8px 12px;border-radius:8px;font-weight:800;font-size:.82rem}
-    .card{background:#181b28;border:1px solid #2d324a;border-radius:12px;padding:10px;margin-bottom:10px}
-    .row{display:flex;gap:6px;margin-bottom:8px;align-items:center}
-    .lbl{width:58px;font-size:.75rem;font-weight:700;padding:6px 4px;border-radius:6px;background:#23273a;text-align:center}
-    .steps{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;flex:1}
-    .step{height:36px;background:#262b40;border-radius:5px;border:1px solid #363d59}
-    .r0 .on{background:#ef4444;box-shadow:0 0 8px #ef444488}.r1 .on{background:#f59e0b;box-shadow:0 0 8px #f59e0b88}
-    .r2 .on{background:#10b981;box-shadow:0 0 8px #10b98188}.r3 .on{background:#a855f7;box-shadow:0 0 8px #a855f788}
-    .step.now{outline:2px solid #38bdf8}
-    .btn{background:#262b40;color:#fff;border:1px solid #3b4262;padding:8px 10px;border-radius:8px;font-weight:700;font-size:.82rem}
-    .btn-play{background:#10b981;border:none;color:#052e16}
-    .footer-ia{position:fixed;bottom:0;left:0;right:0;background:#141724;border-top:2px solid #7e22ce;padding:10px 12px;max-width:520px;margin:auto;z-index:50}
-    input,select{background:#0f111a;border:1px solid #363d59;color:#fff;padding:8px;border-radius:8px;font-size:.85rem}
+    body{background:#1e2229;color:#e2e8f0;padding:10px 10px 165px;max-width:540px;margin:auto}
+    .top{display:flex;justify-content:space-between;align-items:center;background:#282c34;padding:8px 10px;border-radius:8px;border:1px solid #3b404c;margin-bottom:8px}
+    .logo{font-weight:900;color:#ff9900;letter-spacing:1px;font-size:1.1rem}
+    .btn-pro{background:linear-gradient(90deg,#ff6b00,#ec4899);color:#fff;border:none;padding:6px 10px;border-radius:6px;font-weight:800;font-size:.78rem}
+    .rack{background:#282c34;border:1px solid #3b404c;border-radius:8px;padding:8px;overflow-x:auto}
+    .led-bar{display:grid;grid-template-columns:76px repeat(16,1fr);gap:2px;margin-bottom:6px}
+    .led{height:6px;background:#181a1f;border-radius:2px}.led.now{background:#ff9900;box-shadow:0 0 6px #ff9900}
+    .ch{display:grid;grid-template-columns:76px repeat(16,1fr);gap:2px;margin-bottom:6px;align-items:center}
+    .ch-btn{background:#353b45;border-left:4px solid #10b981;color:#fff;font-size:.7rem;font-weight:700;padding:7px 4px;border-radius:4px;white-space:nowrap}
+    .st{height:30px;background:#444b57;border-radius:3px;border:1px solid #2b303a}
+    .st:nth-child(4n+2),.st:nth-child(4n+3),.st:nth-child(4n+4),.st:nth-child(4n+5){background:#5c3d46}
+    .st.on{background:#ff9900!important;border-color:#ffd699;box-shadow:inset 0 0 6px #fff8}
+    .btn{background:#353b45;color:#fff;border:1px solid #4b5262;padding:7px 10px;border-radius:6px;font-weight:700;font-size:.78rem}
+    .footer{position:fixed;bottom:0;left:0;right:0;background:#21252b;border-top:2px solid #ff9900;padding:10px;max-width:540px;margin:auto;z-index:50}
+    input,select{background:#181a1f;border:1px solid #3b404c;color:#fff;padding:7px;border-radius:6px;font-size:.82rem}
   </style>
 </head>
 <body>
-  <header><div class="logo">⚡ AURION</div><button class="btn-pro" onclick="abrirPro()">👑 SEJA PRO</button></header>
-  <div class="card">
-    <div style="display:flex;gap:6px;align-items:center;margin-bottom:8px">
-      <button class="btn btn-play" id="btnPlay" onclick="togglePlay()">▶ Tocar</button>
-      <button class="btn" onclick="limpar()">Limpar</button>
-      <span style="font-size:.78rem;margin-left:auto">BPM <b id="bpmV">130</b></span>
-      <input type="range" id="bpm" min="80" max="170" value="130" style="width:75px" oninput="bpmV.innerText=this.value">
-    </div>
-    <div style="display:flex;gap:6px">
-      <button class="btn" style="flex:1;font-size:.75rem" onclick="chuva()">🌧️ Chuva Lenta (PRO)</button>
-      <button class="btn" style="flex:1;font-size:.75rem" onclick="baixar()">⬇ Baixar Beat (PRO)</button>
-    </div>
+  <div class="top"><div class="logo">⚡ AURION FL</div><button class="btn-pro" onclick="modalPro.style.display='block'">👑 SEJA PRO</button></div>
+  <div class="top">
+    <button class="btn" style="background:#10b981;color:#052e16;border:none" id="btnP" onclick="play()">▶ Play</button>
+    <button class="btn" onclick="limpar()">Limpar</button>
+    <span style="font-size:.75rem">BPM <b id="bpmV">130</b></span>
+    <input type="range" id="bpm" min="85" max="165" value="130" style="width:70px" oninput="bpmV.innerText=this.value">
+    <button class="btn" onclick="chuva()">🌧️ Slow</button>
   </div>
-  <div class="card" id="grid"></div>
-  <div class="footer-ia">
-    <div style="display:flex;justify-content:space-between;font-size:.78rem;margin-bottom:6px">
-      <b>🤖 Gerador Beat + Vocal IA</b><span id="cotaIa" style="color:#c084fc">3/3 grátis/mês</span>
+  <div class="rack"><div class="led-bar" id="leds"><div></div></div><div id="grid"></div></div>
+  <div id="letraBox" style="font-size:.75rem;color:#94a3b8;margin-top:8px;background:#282c34;padding:8px;border-radius:6px;display:none"></div>
+  <div class="footer">
+    <div style="display:flex;justify-content:space-between;font-size:.75rem;margin-bottom:5px">
+      <b>🎤 Compositor & Vocal Realista</b><span id="cotaIa" style="color:#ff9900">3/3 grátis/mês</span>
     </div>
-    <div style="display:flex;gap:6px;margin-bottom:6px">
-      <select id="estIa" style="width:45%"><option value="funk">Funk (Grátis)</option><option value="trap">Trap (Grátis)</option><option value="phonk">👑 Phonk (PRO)</option><option value="auto">👑 Automotivo (PRO)</option></select>
-      <input type="text" id="txtIa" style="width:55%" placeholder="Frase do vocal IA...">
+    <div style="display:flex;gap:4px;margin-bottom:5px">
+      <select id="estIa" style="width:34%"><option value="funk">Funk</option><option value="trap">Trap</option><option value="phonk">👑 Phonk</option><option value="auto">👑 Automotivo</option></select>
+      <select id="vozTipo" style="width:32%"><option value="auto">Voz: Auto (M/F)</option><option value="fem">Feminina</option><option value="masc">Masculina</option></select>
+      <input type="text" id="txtIa" style="width:34%" placeholder="Frase base...">
     </div>
-    <button class="btn" style="width:100%;background:#7e22ce;border:none" onclick="gerarIa()">✨ Criar Beat e Vocal com IA</button>
+    <button class="btn" style="width:100%;background:#ff6b00;border:none" onclick="gerarIa()">✨ Criar Música & Vocal Completo</button>
   </div>
-  <div id="modalPro" style="display:none;position:fixed;inset:0;background:#000d;padding:16px;z-index:99;overflow:auto">
-    <div class="card" style="max-width:420px;margin:25px auto;border-color:#a855f7">
-      <div style="display:flex;justify-content:space-between;align-items:center">
-        <h3 style="color:#d8b4fe">👑 AURION PRO</h3><button class="btn" onclick="modalPro.style.display='none'">✕</button>
-      </div>
-      <p style="font-size:.8rem;color:#cbd5e1;margin:8px 0">IA ilimitada, Phonk/Automotivo, Chuva Lenta e download do beat.</p>
+  <div id="modalPro" style="display:none;position:fixed;inset:0;background:#000d;padding:16px;z-index:99">
+    <div style="background:#282c34;border:1px solid #ff9900;border-radius:10px;padding:14px;max-width:400px;margin:30px auto">
+      <div style="display:flex;justify-content:space-between"><b style="color:#ff9900">👑 AURION PRO</b><button class="btn" onclick="modalPro.style.display='none'">✕</button></div>
       <div style="display:flex;gap:8px;margin:10px 0">
-        <button class="btn" id="pM" style="flex:1;border-color:#a855f7" onclick="selP('mensal')">📅 Mensal (30d)<br><b>R$ 4,90</b></button>
-        <button class="btn" id="pV" style="flex:1" onclick="selP('vitalicio')">♾ Vitalício<br><b>R$ 14,90</b></button>
+        <button class="btn" id="pM" style="flex:1;border-color:#ff9900" onclick="selP('mensal')">Mensal (30d)<br><b>R$ 4,90</b></button>
+        <button class="btn" id="pV" style="flex:1" onclick="selP('vitalicio')">Vitalício<br><b>R$ 14,90</b></button>
       </div>
-      <button class="btn" style="width:100%;background:#7e22ce;border:none" onclick="copiarPix()">📋 COPIAR PIX COPIA E COLA</button>
+      <button class="btn" style="width:100%;background:#ff6b00;border:none" onclick="copiarPix()">📋 COPIAR PIX COPIA E COLA</button>
       <p id="pixMsg" style="font-size:.75rem;color:#34d399;margin-top:4px;text-align:center"></p>
-      <input type="text" id="e2e" style="width:100%;margin-top:8px" placeholder="Cole o ID da Transação (começa com E...)">
-      <button class="btn btn-play" style="width:100%;margin-top:8px" onclick="validarPix()">✅ VALIDAR E LIBERAR</button>
+      <input type="text" id="e2e" style="width:100%;margin-top:8px" placeholder="ID da Transação (começa com E...)">
+      <button class="btn" style="width:100%;margin-top:8px;background:#10b981;color:#052e16" onclick="validarPix()">✅ VALIDAR E LIBERAR</button>
     </div>
   </div>
 <script>
-const ctx=new(window.AudioContext||window.webkitAudioContext)(),nomes=['Bumbo','Caixa','Chimbal','Grave'],freqs=[110,220,800,65];
-let grade=Array(4).fill().map(()=>Array(8).fill(false)),tocando=false,passo=0,tmr,lento=false,plano='mensal';
-nomes.forEach((n,f)=>{let h=`<div class="row r${f}"><div class="lbl">${n}</div><div class="steps">`;for(let s=0;s<8;s++)h+=`<div class="step" id="s_${f}_${s}" onclick="tog(${f},${s})"></div>`;grid.innerHTML+=h+'</div></div>';});
-function tog(f,s){grade[f][s]=!grade[f][s];document.getElementById(`s_${f}_${s}`).classList.toggle('on',grade[f][s]);if(grade[f][s]&&!tocando)som(f);}
-function som(f){if(ctx.state==='suspended')ctx.resume();const o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime;o.type=f===3?'sawtooth':(f===2?'square':'sine');o.frequency.setValueAtTime(freqs[f]*(lento?.78:1),t);o.frequency.exponentialRampToValueAtTime(f===0?38:85,t+.15);g.gain.setValueAtTime(.45,t);g.gain.exponentialRampToValueAtTime(.01,t+.18);o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+.18);}
-function togglePlay(){tocando=!tocando;btnPlay.innerText=tocando?'⏹ Parar':'▶ Tocar';if(!tocando)return clearInterval(tmr);tmr=setInterval(()=>{document.querySelectorAll('.step').forEach(e=>e.classList.remove('now'));for(let f=0;f<4;f++){document.getElementById(`s_${f}_${passo}`).classList.add('now');if(grade[f][passo])som(f);}passo=(passo+1)%8;},(60000/bpm.value/2)*(lento?1.25:1));}
-function limpar(){grade=Array(4).fill().map(()=>Array(8).fill(false));document.querySelectorAll('.step').forEach(e=>e.classList.remove('on'));}
+const ctx=new(window.AudioContext||window.webkitAudioContext)(),nomes=['Kick 808','Snare','Hi-Hat','Bass'],freqs=;
+let grade=Array(4).fill().map(()=>Array(16).fill(false)),on=false,step=0,tmr,slow=false,plano='mensal',vozes=[];
+speechSynthesis.onvoiceschanged=()=>vozes=speechSynthesis.getVoices().filter(v=>v.lang.includes('pt'));
+for(let s=0;s<16;s++)leds.innerHTML+=`<div class="led" id="l_${s}"></div>`;
+nomes.forEach((n,f)=>{let h=`<div class="ch"><div class="ch-btn" onclick="som(${f})">${n}</div>`;for(let s=0;s<16;s++)h+=`<div class="st" id="s_${f}_${s}" onclick="tog(${f},${s})"></div>`;grid.innerHTML+=h+'</div>';});
+function tog(f,s){grade[f][s]=!grade[f][s];document.getElementById(`s_${f}_${s}`).classList.toggle('on',grade[f][s]);if(grade[f][s]&&!on)som(f);}
+function som(f){if(ctx.state==='suspended')ctx.resume();const o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime;o.type=f===3?'sawtooth':(f===2?'square':'sine');o.frequency.setValueAtTime(freqs[f]*(slow?.78:1),t);o.frequency.exponentialRampToValueAtTime(f===0?38:85,t+.14);g.gain.setValueAtTime(.4,t);g.gain.exponentialRampToValueAtTime(.01,t+.16);o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+.16);}
+function play(){on=!on;btnP.innerText=on?'⏹ Stop':'▶ Play';if(!on)return clearInterval(tmr);tmr=setInterval(()=>{document.querySelectorAll('.led').forEach(e=>e.classList.remove('now'));document.getElementById(`l_${step}`).classList.add('now');for(let f=0;f<4;f++)if(grade[f][step])som(f);step=(step+1)%16;},(60000/bpm.value/4)*(slow?1.25:1));}
+function limpar(){grade=Array(4).fill().map(()=>Array(16).fill(false));document.querySelectorAll('.st').forEach(e=>e.classList.remove('on'));}
 const mes=new Date().toISOString().slice(0,7);let cota=JSON.parse(localStorage.getItem('au_ia')||'{"m":"","u":0}');if(cota.m!==mes){cota={m:mes,u:0};localStorage.setItem('au_ia',JSON.stringify(cota));}
 const isPro=()=>{const p=JSON.parse(localStorage.getItem('au_pro')||'null');return p&&(p.t==='vitalicio'||Date.now()<p.exp);};
 const upCota=()=>cotaIa.innerText=isPro()?'👑 IA Ilimitada':`${Math.max(0,3-cota.u)}/3 grátis/mês`;upCota();
-function gerarIa(){const e=estIa.value;if(!isPro()&&(e==='phonk'||e==='auto'||cota.u>=3))return abrirPro();if(!isPro()){cota.u++;localStorage.setItem('au_ia',JSON.stringify(cota));upCota();}limpar();const p={funk:[[0,3,6],[2,5],[1,3,5,7],[0,4]],trap:[[0,4],[2,6],[0,1,2,3,4,5,6,7],[0,5]],phonk:[[0,2,4,6],[2,6],[1,3,5,7],[0,1,4,5]],auto:[[0,3,4,6],[2,6],[0,2,4,6],[0,3,6]]};p[e].forEach((l,f)=>l.forEach(s=>tog(f,s)));if(txtIa.value.trim()){const u=new SpeechSynthesisUtterance(txtIa.value);u.lang='pt-BR';u.pitch=lento?.6:.85;u.rate=lento?.8:1.05;speechSynthesis.speak(u);}if(!tocando)togglePlay();}
-function chuva(){if(!isPro())return abrirPro();lento=!lento;if(tocando){togglePlay();togglePlay();}}
-function baixar(){if(!isPro())return abrirPro();alert('Beat pronto! Use o gravador de tela/áudio para salvar seu loop.');}
-function abrirPro(){modalPro.style.display='block';}
-function selP(p){plano=p;pM.style.borderColor=p==='mensal'?'#a855f7':'#3b4262';pV.style.borderColor=p==='vitalicio'?'#a855f7':'#3b4262';}
+function gerarIa(){const e=estIa.value;if(!isPro()&&(e==='phonk'||e==='auto'||cota.u>=3))return modalPro.style.display='block';if(!isPro()){cota.u++;localStorage.setItem('au_ia',JSON.stringify(cota));upCota();}limpar();const p={funk:[,,,],trap:[,,,],phonk:[,,,],auto:[,,,]};p[e].forEach((l,f)=>l.forEach(s=>tog(f,s)));const base=txtIa.value.trim()||'Na batida da madrugada';const versos=[base,`O grave bate forte e ninguém fica parado`,`Sente a energia dominando a pista inteira`,`${base}, no ritmo que acelera`];letraBox.style.display='block';letraBox.innerHTML='<b>🎵 Letra Gerada:</b><br>'+versos.join('<br>');speechSynthesis.cancel();versos.forEach((v,i)=>{const u=new SpeechSynthesisUtterance(v);u.lang='pt-BR';const fem=vozTipo.value==='fem'||(vozTipo.value==='auto'&&i%2===1);if(vozes.length)u.voice=vozes[fem?0:vozes.length-1];u.pitch=fem?1.12:0.92;u.rate=slow?0.88:1.02;speechSynthesis.speak(u);});if(!on)play();}
+function chuva(){if(!isPro())return modalPro.style.display='block';slow=!slow;if(on){play();play();}}
+function selP(p){plano=p;pM.style.borderColor=p==='mensal'?'#ff9900':'#4b5262';pV.style.borderColor=p==='vitalicio'?'#ff9900':'#4b5262';}
 function copiarPix(){const v=plano==='mensal'?'4.90':'14.90',b=`00020126330014br.gov.bcb.pix011113701527601520400005303986540${v.length}${v}5802BR5913Eliezix Apps6008Araguari62070503***6304`;let c=0xFFFF;for(let i=0;i<b.length;i++){c^=b.charCodeAt(i)<<8;for(let j=0;j<8;j++)c=(c&0x8000)?((c<<1)^0x1021):(c<<1);}navigator.clipboard.writeText(b+(c&0xFFFF).toString(16).toUpperCase().padStart(4,'0'));pixMsg.innerText=`Pix de R$ ${v.replace('.',',')} copiado!`;}
-function validarPix(){const id=e2e.value.trim();if(!id.startsWith('E')||id.length<25)return alert('Cole um ID da Transação válido (começa com E).');localStorage.setItem('au_pro',JSON.stringify({t:plano,exp:Date.now()+30*86400000}));modalPro.style.display='none';upCota();alert('👑 AURION PRO liberado!');}
+function validarPix(){const id=e2e.value.trim();if(!id.startsWith('E')||id.length<25)return alert('Cole um ID válido (começa com E).');localStorage.setItem('au_pro',JSON.stringify({t:plano,exp:Date.now()+30*86400000}));modalPro.style.display='none';upCota();alert('👑 AURION PRO liberado!');}
 </script>
 </body>
 </html>
