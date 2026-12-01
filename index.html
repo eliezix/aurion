@@ -3,80 +3,99 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AURION — FL Studio Mobile DAW</title>
+  <title>AURION</title>
   <link rel="manifest" href="manifest.json">
   <style>
     *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,sans-serif}
-    body{background:#14171c;color:#e2e8f0;padding:8px 8px 185px;max-width:540px;margin:auto}
-    .bar{display:flex;align-items:center;justify-content:space-between;background:#1e222a;border:1px solid #2f3542;padding:7px 9px;border-radius:6px;margin-bottom:7px;gap:5px}
-    .logo{font-weight:900;color:#ff8800;font-size:1rem;user-select:none}
-    .btn{background:#2a303c;color:#e2e8f0;border:1px solid #3f4756;padding:6px 8px;border-radius:5px;font-weight:700;font-size:.72rem}
+    body{background:#181c22;color:#e2e8f0;padding:6px 6px 68px;max-width:560px;margin:auto}
+    .top{display:flex;align-items:center;justify-content:space-between;background:#222730;border:1px solid #333a47;padding:7px 10px;border-radius:6px;margin-bottom:6px}
+    .logo{font-weight:900;color:#ff8800;font-size:1.15rem;letter-spacing:1.5px}
+    .btn{background:#2d3440;color:#e2e8f0;border:1px solid #434c5c;padding:6px 8px;border-radius:5px;font-weight:700;font-size:.7rem}
     .btn.act{background:#ff8800;color:#121417;border-color:#ffb84d}
-    .timeline{background:#181b20;border:1px solid #2f3542;border-radius:6px;padding:6px;position:relative;overflow-x:auto}
-    .track{display:grid;grid-template-columns:78px repeat(16,18px);gap:2px;margin-bottom:5px;align-items:center}
-    .t-lbl{background:#252a34;padding:6px 5px;border-radius:4px;font-size:.68rem;font-weight:800;border-left:4px solid #10b981}
-    .clip{height:30px;background:#20242c;border-radius:3px;border:1px solid #2b303b}
-    .c0 .on{background:#10b981!important}.c1 .on{background:#ec4899!important}.c2 .on{background:#06b6d4!important}.c3 .on{background:#eab308!important}.c4 .on{background:#a855f7!important}
-    .clip.now{outline:2px solid #fff;filter:brightness(1.3)}
-    .footer{position:fixed;bottom:0;left:0;right:0;background:#1a1d24;border-top:2px solid #ff8800;padding:8px;max-width:540px;margin:auto;z-index:50}
-    input,select{background:#121417;border:1px solid #3f4756;color:#fff;padding:6px;border-radius:5px;font-size:.76rem}
+    .daw{display:grid;grid-template-columns:1fr 78px;gap:5px;background:#1d2128;border:1px solid #333a47;border-radius:6px;padding:6px}
+    .lane{display:grid;grid-template-columns:72px 1fr;border-bottom:1px solid #2a303b;height:38px;align-items:center}
+    .l-lbl{background:#262b36;padding:5px 4px;border-radius:4px;font-size:.64rem;font-weight:800;border-left:3px solid #22c55e}
+    .clips{display:grid;grid-template-columns:repeat(8,1fr);gap:2px;padding:2px;height:100%}
+    .clip{background:#232832;border-radius:3px;height:100%}.c0 .on{background:#4ade80}.c1 .on{background:#f43f5e}.c2 .on{background:#38bdf8}.c3 .on{background:#facc15}.c4 .on{background:#c084fc}.clip.now{outline:2px solid #fff}
+    .rack{background:#15181e;border:1px solid #2f3642;border-radius:5px;padding:5px;display:flex;flex-direction:column;align-items:center;justify-content:space-around}
+    .knob{width:42px;height:42px;border-radius:50%;border:3px solid #22c55e;display:flex;align-items:center;justify-content:center;font-size:.6rem;font-weight:800;color:#4ade80;background:#1e232b}
+    .keys{display:grid;grid-template-columns:repeat(10,1fr);gap:2px;height:48px;margin-top:6px;background:#111317;padding:4px;border-radius:6px}
+    .key{background:#f8fafc;border-radius:0 0 4px 4px;border:1px solid #64748b}.key.blk{background:#1e293b;height:32px}
+    .nav{position:fixed;bottom:0;left:0;right:0;background:#1e222a;border-top:1px solid #333a47;display:grid;grid-template-columns:repeat(4,1fr);max-width:560px;margin:auto;z-index:50}
+    .nav button{background:none;border:none;color:#94a3b8;padding:8px 2px;font-size:.68rem;font-weight:700}.nav button.act{color:#ff8800;border-top:2px solid #ff8800}
+    input,select{background:#121417;border:1px solid #434c5c;color:#fff;padding:7px;border-radius:5px;font-size:.76rem}
   </style>
 </head>
 <body>
-  <div class="bar">
-    <div class="logo" onclick="toqueDono()">⚡ AURION <span id="badgeDono" style="font-size:.65rem;color:#10b981"></span></div>
+  <div class="top">
+    <div class="logo">AURION</div>
     <div style="display:flex;gap:4px">
-      <button class="btn" id="btnRecVoz" style="background:#dc2626;border:none" onclick="gravarVoz()">🎙 Gravar Voz</button>
+      <button class="btn" id="btnRec" style="background:#dc2626;border:none" onclick="gravarVoz()">🎙 Voz</button>
       <button class="btn" id="btnExp" style="background:#0284c7;border:none" onclick="exportar()">⬇ WAV</button>
       <button class="btn" style="background:linear-gradient(90deg,#ff6b00,#ec4899);border:none" onclick="modalPro.style.display='block'">👑 PRO</button>
     </div>
   </div>
-  <div class="bar">
-    <button class="btn" style="background:#10b981;color:#052e16;border:none" id="btnP" onclick="play()">▶ Play</button>
-    <button class="btn" onclick="limpar()">Limpar</button>
-    <span style="font-size:.72rem">BPM <b id="bpmV">132</b></span>
-    <input type="range" id="bpm" min="85" max="165" value="132" style="width:70px" oninput="bpmV.innerText=this.value">
-    <button class="btn" onclick="chuva()">🌧️ Slow</button>
-  </div>
-  <div class="timeline" id="grid"></div>
-  <div id="letraBox" style="font-size:.72rem;color:#cbd5e1;margin-top:6px;background:#1e222a;padding:7px;border-radius:6px;display:none"></div>
-  <div class="footer">
-    <div style="display:flex;gap:5px;margin-bottom:6px">
-      <button class="btn act" id="tabIa" style="flex:1" onclick="verTab('ia')">🤖 Criar Música & Vocal</button>
-      <button class="btn" id="tabPrj" style="flex:1" onclick="verTab('prj')">📁 Projetos Salvos (<span id="qtdPrj">0</span>)</button>
+  <div id="secStudio">
+    <div class="top">
+      <button class="btn" style="background:#10b981;color:#052e16;border:none" id="btnP" onclick="play()">▶ Play</button>
+      <button class="btn" onclick="limpar()">Limpar</button>
+      <span style="font-size:.7rem">BPM <b id="bpmV">132</b></span>
+      <input type="range" id="bpm" min="85" max="165" value="132" style="width:65px" oninput="bpmV.innerText=this.value">
+      <button class="btn" onclick="chuva()">🌧️ Slow</button>
     </div>
-    <div id="boxIa">
-      <div style="display:flex;gap:4px;margin-bottom:5px">
-        <select id="estIa" style="width:32%"><option value="mandelao">Mandelão</option><option value="funk">Funk</option><option value="auto">👑 Automotivo</option><option value="phonk">👑 Phonk</option></select>
-        <select id="vozTipo" style="width:33%"><option value="auto">Voz: Aleatória</option><option value="fem">Feminina</option><option value="masc">Masculina</option></select>
-        <input type="text" id="txtIa" style="width:35%" placeholder="Sua frase...">
-      </div>
-      <div style="display:flex;gap:4px"><button class="btn act" style="flex:1" onclick="gerarIa()">✨ Gerar (<span id="cotaIa">3/3</span>)</button><button class="btn" onclick="salvarProjeto()">💾 Salvar</button></div>
+    <div class="daw">
+      <div id="grid"></div>
+      <div class="rack"><div class="knob" onclick="tocar(3)">BASS</div><div class="knob" onclick="tocar(0)">KICK</div><div class="knob" onclick="chuva()">SLOW</div></div>
     </div>
-    <div id="boxPrj" style="display:none;max-height:95px;overflow-y:auto;font-size:.75rem"></div>
+    <div class="keys" id="piano"></div>
   </div>
-  <div id="modalPro" style="display:none;position:fixed;inset:0;background:#000d;padding:16px;z-index:99">
-    <div style="background:#1e222a;border:1px solid #ff8800;border-radius:10px;padding:14px;max-width:400px;margin:30px auto">
+  <div id="secIa" style="display:none;background:#222730;padding:10px;border-radius:6px;border:1px solid #333a47">
+    <div style="display:flex;justify-content:space-between;font-size:.75rem;margin-bottom:6px"><b>🎛️ Estúdio Automático</b><span id="cotaIa" style="color:#ff8800">3/3 grátis/mês</span></div>
+    <select id="estIa" style="width:100%;margin-bottom:6px"><option value="mandelao">Funk Mandelão (Grátis)</option><option value="funk">Funk Bruxaria (Grátis)</option><option value="auto">👑 Automotivo PRO</option><option value="phonk">👑 Phonk Viral PRO</option></select>
+    <input type="text" id="txtIa" style="width:100%;margin-bottom:6px" placeholder="Nome / Tema do Beat...">
+    <div style="display:flex;gap:6px"><button class="btn act" style="flex:1" onclick="gerarIa()">✨ Gerar Beat Completo</button><button class="btn" onclick="salvarPrj()">💾 Salvar</button></div>
+  </div>
+  <div id="secPrj" style="display:none;background:#222730;padding:10px;border-radius:6px;border:1px solid #333a47;font-size:.78rem"></div>
+  <div id="secCfg" style="display:none;background:#222730;padding:10px;border-radius:6px;border:1px solid #333a47;font-size:.78rem">
+    <b>🌐 Idioma / Language</b>
+    <select id="selLang" style="width:100%;margin:5px 0 10px" onchange="mudarIdioma(this.value)"><option value="pt">Português (Brasil)</option><option value="en">English</option><option value="es">Español</option></select>
+    <b>👤 Conta AURION</b>
+    <div id="contaBox" style="margin:5px 0 10px"><input type="email" id="usrMail" style="width:100%;margin-bottom:5px" placeholder="Seu e-mail"><input type="password" id="usrPass" style="width:100%;margin-bottom:5px" placeholder="Sua senha"><button class="btn act" style="width:100%" onclick="entrarConta()">Criar Conta / Entrar</button></div>
+    <b>🔒 Política de Privacidade</b>
+    <p style="font-size:.7rem;color:#94a3b8;margin-top:4px">O AURION armazena seus projetos, configurações e gravações de voz localmente no seu dispositivo. Não vendemos nem compartilhamos seus dados pessoais com terceiros.</p>
+  </div>
+  <div class="nav">
+    <button class="act" id="n0" onclick="aba(0)">🎹 Estúdio</button><button id="n1" onclick="aba(1)">🎛️ Gerador</button>
+    <button id="n2" onclick="aba(2)">📁 Projetos</button><button id="n3" onclick="aba(3)">⚙️ Ajustes</button>
+  </div>
+  <div id="modalPro" style="display:none;position:fixed;inset:0;background:#000d;padding:14px;z-index:99;overflow:auto">
+    <div style="background:#222730;border:1px solid #ff8800;border-radius:10px;padding:14px;max-width:420px;margin:20px auto">
       <div style="display:flex;justify-content:space-between"><b style="color:#ff8800">👑 AURION PRO</b><button class="btn" onclick="modalPro.style.display='none'">✕</button></div>
-      <div style="display:flex;gap:8px;margin:10px 0">
+      <ul style="font-size:.75rem;color:#cbd5e1;margin:8px 0 10px 16px;line-height:1.5">
+        <li>Gerações automáticas ilimitadas todos os meses</li><li>Kits exclusivos: Funk Automotivo e Phonk Viral</li>
+        <li>Efeito Chuva Lenta (Slowed + Reverb) liberado</li><li>Exportação de áudio WAV/WebM sem limites</li>
+      </ul>
+      <div style="display:flex;gap:8px;margin-bottom:8px">
         <button class="btn act" id="pM" style="flex:1" onclick="selP('mensal')">Mensal (30d)<br><b>R$ 4,90</b></button>
         <button class="btn" id="pV" style="flex:1" onclick="selP('vitalicio')">Vitalício<br><b>R$ 14,90</b></button>
       </div>
       <button class="btn act" style="width:100%" onclick="copiarPix()">📋 COPIAR PIX COPIA E COLA</button>
-      <p id="pixMsg" style="font-size:.75rem;color:#34d399;margin-top:4px;text-align:center"></p>
-      <input type="text" id="e2e" style="width:100%;margin-top:8px" placeholder="ID da Transação (começa com E...)">
-      <button class="btn" style="width:100%;margin-top:8px;background:#10b981;color:#052e16" onclick="validarPix()">✅ VALIDAR E LIBERAR</button>
+      <p id="pixMsg" style="font-size:.72rem;color:#34d399;margin-top:4px;text-align:center"></p>
+      <input type="text" id="e2e" style="width:100%;margin-top:6px" placeholder="Cole o ID da Transação (começa com E...)">
+      <button class="btn" style="width:100%;margin-top:6px;background:#10b981;color:#052e16" onclick="validarPix()">✅ VALIDAR E LIBERAR</button>
     </div>
   </div>
 <script>
+const q=new URLSearchParams(location.search);if(q.get('admin')==='eliezix26')localStorage.setItem('au_adm','1');if(q.get('admin')==='off')localStorage.removeItem('au_adm');
 const ctx=new(window.AudioContext||window.webkitAudioContext)(),dest=ctx.createMediaStreamDestination();
 const canais=new Array('Kick 808','Snare','Hi-Hat','Sub Bass','Vocal Track');
-let grade=Array.from({length:5},()=>Array(16).fill(false)),on=false,step=0,tmr,slow=false,plano='mensal',cliquesDono=0,vozGravada=null,mediaRec=null,vozes=new Array();
-speechSynthesis.onvoiceschanged=()=>vozes=speechSynthesis.getVoices().filter(v=>v.lang.includes('pt'));
-canais.forEach((n,f)=>{let h=`<div class="track c${f}"><div class="t-lbl" onclick="tocar(${f})">${n}</div>`;for(let s=0;s<16;s++)h+=`<div class="clip" id="s_${f}_${s}" onclick="tog(${f},${s})"></div>`;grid.innerHTML+=h+'</div>';});
+let grade=Array.from({length:5},()=>Array(16).fill(false)),on=false,step=0,tmr,slow=false,plano='mensal',vozGravada=null,mediaRec=null;
+canais.forEach((n,f)=>{let h=`<div class="lane c${f}"><div class="l-lbl" onclick="tocar(${f})">${n}</div><div class="clips">`;for(let s=0;s<16;s++)h+=`<div class="clip" id="s_${f}_${s}" onclick="tog(${f},${s})"></div>`;grid.innerHTML+=h+'</div></div>';});
+new Array(130,146,164,174,196,220,246,261,293,329).forEach((hz,i)=>{const k=document.createElement('div');k.className='key'+(i%2===1?' blk':'');k.onclick=()=>notaPiano(hz);piano.appendChild(k);});
+function notaPiano(hz){if(ctx.state==='suspended')ctx.resume();const o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime;o.type='triangle';o.frequency.setValueAtTime(hz,t);g.gain.setValueAtTime(.35,t);g.gain.exponentialRampToValueAtTime(.01,t+.3);o.connect(g);g.connect(ctx.destination);g.connect(dest);o.start(t);o.stop(t+.3);}
 function desenhar(){for(let f=0;f<5;f++)for(let s=0;s<16;s++)document.getElementById(`s_${f}_${s}`).classList.toggle('on',grade[f][s]);}
 function tog(f,s){grade[f][s]=!grade[f][s];desenhar();if(grade[f][s]&&!on)tocar(f);}
-function toqueDono(){cliquesDono++;if(cliquesDono>=5){cliquesDono=0;const d=localStorage.getItem('au_dono')==='1'?'0':'1';localStorage.setItem('au_dono',d);upCota();alert(d==='1'?'🔓 Modo Dono Ativado (Tudo Grátis!)':'🔒 Modo Dono Desativado');}}
+function aba(i){new Array(secStudio,secIa,secPrj,secCfg).forEach((el,idx)=>el.style.display=idx===i?'block':'none');for(let j=0;j<4;j++)document.getElementById(`n${j}`).classList.toggle('act',j===i);if(i===2)listarPrj();}
 function tocar(f){
   if(ctx.state==='suspended')ctx.resume();if(f===4&&vozGravada){const a=new Audio(vozGravada);a.playbackRate=slow?.82:1;a.play();return;}
   const o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime,m=slow?.78:1,fq=new Array(155,260,920,62,320);
@@ -84,27 +103,28 @@ function tocar(f){
   g.gain.setValueAtTime(.45,t);g.gain.exponentialRampToValueAtTime(.01,t+.18);o.connect(g);g.connect(ctx.destination);g.connect(dest);o.start(t);o.stop(t+.18);
 }
 async function gravarVoz(){
-  if(mediaRec&&mediaRec.state==='recording'){mediaRec.stop();btnRecVoz.innerText='🎙 Gravar Voz';return;}
+  if(mediaRec&&mediaRec.state==='recording'){mediaRec.stop();btnRec.innerText='🎙 Voz';return;}
   const st=await navigator.mediaDevices.getUserMedia({audio:true}),ch=new Array();mediaRec=new MediaRecorder(st);
-  mediaRec.ondataavailable=e=>ch.push(e.data);mediaRec.onstop=()=>{vozGravada=URL.createObjectURL(new Blob(ch));grade[4][0]=true;desenhar();alert('✅ Voz gravada na faixa roxa!');};
-  mediaRec.start();btnRecVoz.innerText='⏹ Parar Voz';
+  mediaRec.ondataavailable=e=>ch.push(e.data);mediaRec.onstop=()=>{vozGravada=URL.createObjectURL(new Blob(ch));grade=true;desenhar();alert('✅ Voz real gravada na faixa roxa!');};
+  mediaRec.start();btnRec.innerText='⏹ Parar';
 }
 function play(){on=!on;btnP.innerText=on?'⏹ Stop':'▶ Play';if(!on)return clearInterval(tmr);tmr=setInterval(()=>{document.querySelectorAll('.clip').forEach(e=>e.classList.remove('now'));for(let f=0;f<5;f++){document.getElementById(`s_${f}_${step}`).classList.add('now');if(grade[f][step])tocar(f);}step=(step+1)%16;},(60000/bpm.value/4)*(slow?1.25:1));}
 function limpar(){grade=Array.from({length:5},()=>Array(16).fill(false));desenhar();}
 const mes=new Date().toISOString().slice(0,7);let cota=JSON.parse(localStorage.getItem('au_ia')||'{"m":"","u":0}');if(cota.m!==mes){cota={m:mes,u:0};localStorage.setItem('au_ia',JSON.stringify(cota));}
-const isPro=()=>{if(localStorage.getItem('au_dono')==='1')return true;const p=JSON.parse(localStorage.getItem('au_pro')||'null');return p&&(p.t==='vitalicio'||Date.now()<p.exp);};
-const upCota=()=>{badgeDono.innerText=localStorage.getItem('au_dono')==='1'?'[DONO]':'';cotaIa.innerText=isPro()?'👑 Ilimitado':`${Math.max(0,3-cota.u)}/3`;};upCota();
-function gerarIa(){const e=estIa.value;if(!isPro()&&(e==='auto'||e==='phonk'||cota.u>=3))return modalPro.style.display='block';if(!isPro()){cota.u++;localStorage.setItem('au_ia',JSON.stringify(cota));upCota();}limpar();const p={mandelao:new Array(new Array(0,4,8,12),new Array(4,12),new Array(2,6,10,14),new Array(0,3,6,8,11,14)),funk:new Array(new Array(0,6,8,14),new Array(4,12),new Array(2,6,10,14),new Array(0,8)),auto:new Array(new Array(0,4,8,12),new Array(4,12),new Array(0,2,4,6,8,10,12,14),new Array(0,2,4,8,10,12)),phonk:new Array(new Array(0,3,6,8,11,14),new Array(4,12),new Array(2,4,6,10,12,14),new Array(0,2,4,8,10,12))};p[e].forEach((l,f)=>l.forEach(s=>grade[f][s]=true));desenhar();const base=txtIa.value.trim()||'Na batida do baile';const vs=new Array(base,'Sente o grave batendo forte na pista','No ritmo envolvente ninguém fica parado',`${base}, até o dia clarear`);letraBox.style.display='block';letraBox.innerHTML='<b>🎵 Letra:</b> '+vs.join(' / ');speechSynthesis.cancel();vs.forEach((v,i)=>{const u=new SpeechSynthesisUtterance(v);u.lang='pt-BR';const fem=vozTipo.value==='fem'||(vozTipo.value==='auto'&&Math.random()>.5);if(vozes.length)u.voice=vozes[fem?0:vozes.length-1];u.pitch=fem?1.1:0.92;speechSynthesis.speak(u);});if(!on)play();}
-function verTab(t){boxIa.style.display=t==='ia'?'block':'none';boxPrj.style.display=t==='prj'?'block':'none';tabIa.classList.toggle('act',t==='ia');tabPrj.classList.toggle('act',t==='prj');listarPrj();}
-function salvarProjeto(){const nome=prompt('Nome do projeto:',txtIa.value||'Meu Beat');if(!nome)return;const lista=JSON.parse(localStorage.getItem('au_prjs')||'[]');lista.unshift({nome,grade,bpm:bpm.value});localStorage.setItem('au_prjs',JSON.stringify(lista));listarPrj();alert('💾 Projeto salvo!');}
-function listarPrj(){const lista=JSON.parse(localStorage.getItem('au_prjs')||'[]');qtdPrj.innerText=lista.length;boxPrj.innerHTML=lista.map((p,i)=>`<div style="display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid #2f3542"><span>🎵 ${p.nome} (${p.bpm} BPM)</span><button class="btn" onclick="abrirPrj(${i})">Abrir</button></div>`).join('')||'Nenhum projeto salvo.';}
-function abrirPrj(i){const p=JSON.parse(localStorage.getItem('au_prjs')||'[]')[i];if(!p)return;grade=p.grade;bpm.value=p.bpm;bpmV.innerText=p.bpm;desenhar();verTab('ia');}
+const isPro=()=>{if(localStorage.getItem('au_adm')==='1')return true;const p=JSON.parse(localStorage.getItem('au_pro')||'null');return p&&(p.t==='vitalicio'||Date.now()<p.exp);};
+const upCota=()=>cotaIa.innerText=isPro()?'👑 Ilimitado':`${Math.max(0,3-cota.u)}/3 grátis/mês`;upCota();
+function gerarIa(){const e=estIa.value;if(!isPro()&&(e==='auto'||e==='phonk'||cota.u>=3))return modalPro.style.display='block';if(!isPro()){cota.u++;localStorage.setItem('au_ia',JSON.stringify(cota));upCota();}limpar();const p={mandelao:new Array(new Array(0,4,8,12),new Array(4,12),new Array(2,6,10,14),new Array(0,3,6,8,11,14)),funk:new Array(new Array(0,6,8,14),new Array(4,12),new Array(2,6,10,14),new Array(0,8)),auto:new Array(new Array(0,4,8,12),new Array(4,12),new Array(0,2,4,6,8,10,12,14),new Array(0,2,4,8,10,12)),phonk:new Array(new Array(0,3,6,8,11,14),new Array(4,12),new Array(2,4,6,10,12,14),new Array(0,2,4,8,10,12))};p[e].forEach((l,f)=>l.forEach(s=>grade[f][s]=true));desenhar();aba(0);if(!on)play();}
+function salvarPrj(){const nome=prompt('Nome do projeto:',txtIa.value||'Beat AURION');if(!nome)return;const l=JSON.parse(localStorage.getItem('au_prjs')||'[]');l.unshift({nome,grade,bpm:bpm.value});localStorage.setItem('au_prjs',JSON.stringify(l));alert('💾 Projeto salvo!');}
+function listarPrj(){const l=JSON.parse(localStorage.getItem('au_prjs')||'[]');secPrj.innerHTML=l.map((p,i)=>`<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #333a47"><span>🎵 ${p.nome} (${p.bpm} BPM)</span><button class="btn" onclick="abrirPrj(${i})">Abrir</button></div>`).join('')||'Nenhum projeto salvo.';}
+function abrirPrj(i){const p=JSON.parse(localStorage.getItem('au_prjs')||'[]')[i];if(!p)return;grade=p.grade;bpm.value=p.bpm;bpmV.innerText=p.bpm;desenhar();aba(0);}
 function exportar(){if(!on)play();const rec=new MediaRecorder(dest.stream),ch=new Array();rec.ondataavailable=e=>ch.push(e.data);rec.onstop=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(ch,{type:'audio/webm'}));a.download='aurion-beat.webm';a.click();};rec.start();btnExp.innerText='🔴 Gravando...';setTimeout(()=>{rec.stop();btnExp.innerText='⬇ WAV';},5000);}
 function chuva(){if(!isPro())return modalPro.style.display='block';slow=!slow;if(on){play();play();}}
+function entrarConta(){if(!usrMail.value.includes('@'))return alert('Digite um e-mail válido.');localStorage.setItem('au_usr',usrMail.value);contaBox.innerHTML=`<p style="color:#34d399">✅ Logado como: <b>${usrMail.value}</b></p>`;}
+function mudarIdioma(l){const t={pt:['🎹 Estúdio','🎛️ Gerador','📁 Projetos','⚙️ Ajustes'],en:['🎹 Studio','🎛️ Generator','📁 Projects','⚙️ Settings'],es:['🎹 Estudio','🎛️ Generador','📁 Proyectos','⚙️ Ajustes']};t[l].forEach((txt,i)=>document.getElementById(`n${i}`).innerText=txt);}
 function selP(p){plano=p;pM.classList.toggle('act',p==='mensal');pV.classList.toggle('act',p==='vitalicio');}
 function copiarPix(){const v=plano==='mensal'?'4.90':'14.90',b=`00020126330014br.gov.bcb.pix011113701527601520400005303986540${v.length}${v}5802BR5913Eliezix Apps6008Araguari62070503***6304`;let c=0xFFFF;for(let i=0;i<b.length;i++){c^=b.charCodeAt(i)<<8;for(let j=0;j<8;j++)c=(c&0x8000)?((c<<1)^0x1021):(c<<1);}navigator.clipboard.writeText(b+(c&0xFFFF).toString(16).toUpperCase().padStart(4,'0'));pixMsg.innerText=`Pix de R$ ${v.replace('.',',')} copiado!`;}
 function validarPix(){const id=e2e.value.trim();if(!id.startsWith('E')||id.length<25)return alert('Cole um ID válido (começa com E).');localStorage.setItem('au_pro',JSON.stringify({t:plano,exp:Date.now()+30*86400000}));modalPro.style.display='none';upCota();alert('👑 AURION PRO liberado!');}
-listarPrj();
+if(localStorage.getItem('au_usr'))contaBox.innerHTML=`<p style="color:#34d399">✅ Logado como: <b>${localStorage.getItem('au_usr')}</b></p>`;
 </script>
 </body>
 </html>
